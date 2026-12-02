@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Day: why doubling works</title>
+<meta name="description" content="Store 32 boxes two different ways and see why growing a building by a multiple makes adding boxes cheap on average.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="head">
+  <h1>Moving Day</h1>
+  <p>Every box costs $1 to place. When the building is full, <b>every box has to move</b> to a bigger one, at $1 per box. Which way of growing is cheaper?</p>
+</header>
+
+<main class="stagewrap">
+  <canvas id="gl" tabindex="0" role="img" aria-label="Two 3D buildings side by side. Boxes are stored in rooms. The left building grows by one room each time it fills up. The right building grows by a multiple. Drag to orbit." aria-describedby="sr"></canvas>
+  <div id="tags"></div>
+  <div id="safe"></div>
+  <p id="sr" class="sr"></p>
+</main>
+
+<section class="bar">
+  <div class="card left">
+    <h2><i></i><span>Grow by 1 room</span></h2>
+    <div class="big" id="tot0">$0</div>
+    <div class="sub">total paid</div>
+    <div class="row"><span>Average per box</span><b id="avg0">$0.00</b></div>
+  </div>
+
+  <div class="mid">
+    <p id="caption" class="caption" aria-live="polite">Press the button to store your first box.</p>
+    <button id="add" class="go">Add a box</button>
+    <div class="meta"><span id="count">0 of 32 boxes</span><button id="auto" class="link">Play it for me</button></div>
+  </div>
+
+  <div class="card right">
+    <h2><i></i><span id="name1">Double the rooms</span></h2>
+    <div class="big" id="tot1">$0</div>
+    <div class="sub">total paid</div>
+    <div class="row"><span>Average per box</span><b id="avg1">$0.00</b></div>
+  </div>
+</section>
+
+<aside class="side">
+  <div class="choose">
+    <span id="chooseLabel">Compare it with</span>
+    <div class="seg" id="plans" role="group" aria-labelledby="chooseLabel">
+      <button data-id="x15" aria-pressed="false">&times;1.5</button>
+      <button data-id="double" aria-pressed="true">&times;2</button>
+      <button data-id="triple" aria-pressed="false">&times;3</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Average cost per box so far</h3>
+    <p class="chelp">Each line is one building. Higher means each box costs more on average. A flat line means the cost per box is not growing.</p>
+    <canvas id="chart"></canvas>
+  </div>
+
+  <div id="result" class="panel result" aria-live="polite">
+    <h3 id="resTitle">What to watch</h3>
+    <p id="resText">Keep adding boxes. One line should climb and the other should level off.</p>
+    <button id="again" class="go small" hidden>Start over</button>
+  </div>
+</aside>
+
+<div id="fallback" class="fallback" hidden><div class="sheet"><h2>This needs WebGL 2</h2><p>Your browser could not start a WebGL 2 context. Try a current Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+
+<script src="sim.js"></script>
+<script src="gl.js"></script>
+<script src="stage.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
